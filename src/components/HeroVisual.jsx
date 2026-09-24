@@ -7,15 +7,16 @@ import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 
 const heroProjects = [
   {
-    id: "aether",
-    name: "Aether Analytics SaaS Platform & Ad Campaign",
-    tag: "Dark Theme SaaS & AI Telemetry UX",
-    metric: "+34% Active User Growth",
+    id: "attendance-central",
+    name: "Employee Attendance Central",
+    tag: "Enterprise HR System & UX",
+    metric: "Designed in 2 Days",
     secondaryMetric: "Behance & Medium Featured",
-    badge: "AETHER ANALYTICS",
-    image: "/assets/aether_analytics.jpg",
-    link: "https://www.behance.net/gallery/253674709/Aether-Analytics-Design-Assignment",
-    layers: ["Dark UI Trust Architecture", "Active Telemetry Graphs", "Database AI Hooks", "Behance & Medium Study"],
+    badge: "ATTENDANCE CENTRAL",
+    image: "/assets/attendance_central.png",
+    behanceLink: "https://www.behance.net/gallery/255784261/EMPLOYEE-ATTENDANCE-CENTRAL",
+    mediumLink: "https://medium.com/@srisakthikumar03/designing-an-attendance-system-for-a-global-workforce-in-2-days-9546595f5088",
+    layers: ["One Dominant Action UI", "Exceptions-First Queue", "GPS Audit Trails", "Behance & Medium Study"],
     colors: [
       { hex: "#0B0F19", label: "OBSIDIAN DARK", textLight: true },
       { hex: "#00F5A0", label: "NEON MINT", textLight: false },
@@ -27,37 +28,39 @@ const heroProjects = [
     fontBody: "Plus Jakarta Sans",
   },
   {
-    id: "logistics-command",
-    name: "Logistics Command - 3 AM Alert Triage",
-    tag: "Enterprise Exception Management",
-    metric: "-40% Exception Triage Time",
+    id: "sks-vet-care",
+    name: "SKS Vet Care - Booking Flow",
+    tag: "Healthcare Product Design",
+    metric: "0 Dead Ends Flow",
     secondaryMetric: "Medium Featured Study",
-    badge: "LOGISTICS COMMAND",
-    image: "/assets/logistics_command.jpg",
-    link: "https://www.behance.net/gallery/253673989/Logistic-Alert-Dashboard",
-    layers: ["Route Deviation Triage", "3 AM Alert Matrix", "Vehicle Telemetry Drawer", "Behance & Medium Study"],
+    badge: "SKS VET CARE",
+    image: "/assets/sks_vet_care.png",
+    behanceLink: "https://www.behance.net/gallery/255990729/SKS-Veterinary-Hospital-UIUX-Developer-Assessment",
+    mediumLink: "https://medium.com/@srisakthikumar03/designing-a-vet-booking-flow-for-pet-parents-who-dont-know-what-they-need-a58d135a81a3",
+    layers: ["Guided Triage Questions", "Smart-Match Services", "6-Step Confirmation", "Behance & Medium Study"],
     colors: [
       { hex: "#111827", label: "CHARCOAL DARK", textLight: true },
-      { hex: "#EF4444", label: "ALERT CRITICAL RED", textLight: true },
+      { hex: "#10B981", label: "CLINIC EMERALD", textLight: true },
       { hex: "#F59E0B", label: "WARNING AMBER", textLight: false },
       { hex: "#38BDF8", label: "TELEMETRY CYAN", textLight: false },
     ],
-    contrast: "16.8:1 AAA Contrast Ratio (High Stress Pass)",
+    contrast: "16.8:1 AAA Contrast Ratio (Healthcare Pass)",
     fontHeader: "Space Mono & Inter",
     fontBody: "System Sans",
   },
   {
-    id: "acadintern",
-    name: "AcadIntern Discovery Portal",
-    tag: "15+ Figma Screens & Research",
-    metric: "Zero Critical UX Bugs",
-    secondaryMetric: "10+ Usability Tests",
-    badge: "ACADINTERN",
-    image: "/assets/acadintern.png",
-    link: "https://www.behance.net/gallery/245848273/AcadIntern",
-    layers: ["Search Filters UI", "Internship Cards", "Student Profile Flow", "Onboarding Wizard"],
+    id: "indeed-ux",
+    name: "Indeed - Notification Flow UX",
+    tag: "UX Research & Redesign",
+    metric: "Improved User Confidence",
+    secondaryMetric: "Case Study Analysis",
+    badge: "INDEED UX STUDY",
+    image: "/assets/indeed_cover.png",
+    behanceLink: "https://www.behance.net/gallery/256076821/UX-Case-Study-on-Indeeds-Application-Notification-Flow",
+    mediumLink: "https://medium.com/@srisakthikumar03/lost-in-my-jobs-how-indeeds-notification-system-quietly-fails-the-people-job-hunting-the-e493e99208fc",
+    layers: ["Application Tracking", "Notification System", "Pain Point Analysis", "Behance & Medium Study"],
     colors: [
-      { hex: "#2563EB", label: "ACADEMY BLUE", textLight: true },
+      { hex: "#2563EB", label: "BRAND BLUE", textLight: true },
       { hex: "#8B5CF6", label: "DISCOVERY PURPLE", textLight: true },
       { hex: "#FFFFFF", label: "CLEAN CANVAS", textLight: false },
       { hex: "#0F172A", label: "DEEP TITANIUM", textLight: true },
@@ -153,10 +156,35 @@ const HeroVisual = () => {
               <h3 className="stage-title">{currentProject.name}</h3>
 
               {/* High-res Image Screen */}
-              <div className="stage-screen-box">
-                <a href={currentProject.link} target="_blank" rel="noopener noreferrer" style={{ display: 'block' }}>
-                  <img src={currentProject.image} alt={currentProject.name} style={{ cursor: 'pointer' }} />
-                </a>
+              <div className="stage-screen-box" style={{ position: "relative" }}>
+                <img src={currentProject.image} alt={currentProject.name} style={{ display: 'block', width: '100%' }} />
+                
+                {/* Left (Medium) / Right (Behance) Click Overlays */}
+                {(currentProject.mediumLink || currentProject.behanceLink) && (
+                  <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", zIndex: 10 }}>
+                    {currentProject.mediumLink ? (
+                      <a 
+                        href={currentProject.mediumLink} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        style={{ flex: 1, cursor: "pointer" }}
+                        title="View Case Study on Medium"
+                        onClick={(e) => e.stopPropagation()}
+                      ></a>
+                    ) : <div style={{ flex: 1 }} />}
+                    
+                    {currentProject.behanceLink ? (
+                      <a 
+                        href={currentProject.behanceLink} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        style={{ flex: 1, cursor: "pointer" }}
+                        title="View Showcase on Behance"
+                        onClick={(e) => e.stopPropagation()}
+                      ></a>
+                    ) : <div style={{ flex: 1 }} />}
+                  </div>
+                )}
               </div>
 
               {/* Project Info Footer */}

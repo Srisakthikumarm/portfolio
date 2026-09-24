@@ -109,45 +109,6 @@ const featuredProjects = [
     demo: "https://www.behance.net/gallery/256076821/UX-Case-Study-on-Indeeds-Application-Notification-Flow",
   },
   {
-    id: "aether-analytics",
-    title: "AETHER ANALYTICS - LANDING PAGE UI/UX CASE STUDY",
-    year: "2026",
-    desc: "Building Trust in the Dark: High-conversion dark theme SaaS landing page for Aether Analytics—Supercharge Your Database Analytics with Aether. Features active user growth charts, scalable database analytics, and dark UI trust architecture.",
-    fullDetails: "Designed a high-conversion dark mode SaaS landing page and UI/UX case study titled 'Aether Analytics' ('Supercharge Your Database Analytics with Aether - Unlock hidden insights, predict trends, and optimize performance with our next-generation analytics platform'). Engineered dark theme trust architecture, active user growth graphs (+34% growth rate metrics), interactive feature cards, database telemetry integration badges, and responsive desktop/mobile layouts. Published on Behance and Medium.",
-    tech: ["SaaS LANDING PAGE", "DARK MODE UI", "ANALYTICS UX", "MEDIUM CASE STUDY", "BEHANCE SHOWCASE"],
-    image: "/assets/aether_analytics.jpg",
-    link: "https://www.behance.net/gallery/253674709/Aether-Analytics-Design-Assignment",
-    behanceLink: "https://www.behance.net/gallery/253674709/Aether-Analytics-Design-Assignment",
-    mediumLink: "https://medium.com/@srisakthikumar03/building-trust-in-the-dark-the-aether-analytics-landing-page-case-study-8cee7acde97d",
-    demo: "https://www.behance.net/gallery/253674709/Aether-Analytics-Design-Assignment",
-  },
-  {
-    id: "logistics-alert-dashboard",
-    title: "LOGISTICS COMMAND - LOGISTICS ALERT DASHBOARD",
-    year: "2026",
-    desc: "Designing for the 3 AM Alert: Enterprise logistics exception dashboard designed for high-stress operational resolution, critical temperature/route alert triage, and fleet status.",
-    fullDetails: "Designed an enterprise logistics exception management dashboard titled 'Logistics Command' (Cartflow Active Alerts & Operation Resolution: 'Designing for the 3 AM Alert'). Engineered high-stress operational workflows for critical route deviation and temperature failure triage, live GPS map tracking, vehicle telemetry, driver response metrics, and incident resolution drawers.",
-    tech: ["ENTERPRISE UX", "DASHBOARD UI", "LOGISTICS UX", "MEDIUM CASE STUDY", "BEHANCE SHOWCASE"],
-    image: "/assets/logistics_command.jpg",
-    link: "https://www.behance.net/gallery/253673989/Logistic-Alert-Dashboard",
-    behanceLink: "https://www.behance.net/gallery/253673989/Logistic-Alert-Dashboard",
-    mediumLink: "https://medium.com/@srisakthikumar03/designing-for-the-3-am-alert-a-logistics-exception-dashboard-case-study-8b186ba9eb92",
-    demo: "https://www.behance.net/gallery/253673989/Logistic-Alert-Dashboard",
-  },
-  {
-    id: "aether-ad-poster",
-    title: "AETHER ANALYTICS - AD POSTER DESIGN & SOCIAL CAMPAIGN",
-    year: "2026",
-    desc: "Social Campaign & Ad Poster Design: 'See issues before they slow you down — Database analytics, not dashboards built for developers.' High-impact dark grid promotional campaign, developer hooks, and ad collateral.",
-    fullDetails: "Designed a high-impact promotional ad poster series and social media campaign for Aether Analytics ('Social Campaign — UI/UX Case Study: See issues before they slow you down. Real-time AI analytics for database developers. Ship faster, sleep better'). Engineered dark theme grid layout architecture, privacy-first developer hooks, comparison ad carousels ('Still flying blind with your data? Traditional tools slow you down'), and high-conversion ad collateral. Published on Behance.",
-    tech: ["AD POSTER DESIGN", "SOCIAL CAMPAIGN", "GRAPHIC DESIGN", "FIGMA", "BEHANCE SHOWCASE"],
-    image: "/assets/aether_ad_poster.jpg",
-    link: "https://www.behance.net/gallery/253677007/Aether-Analytics-Ad-Poster-Design-Design-Assignment",
-    behanceLink: "https://www.behance.net/gallery/253677007/Aether-Analytics-Ad-Poster-Design-Design-Assignment",
-    mediumLink: "https://medium.com/@srisakthikumar03/from-interface-to-feed-the-aether-analytics-social-campaign-case-study-4c3900febf9c",
-    demo: "https://www.behance.net/gallery/253677007/Aether-Analytics-Ad-Poster-Design-Design-Assignment",
-  },
-  {
     id: "video-editor-portfolio",
     title: "VIDEO EDITOR PORTFOLIO",
     year: "2026",
@@ -414,7 +375,7 @@ const Projects = () => {
               onClick={() => setSelectedProject(proj)}
             >
               {/* Image Preview Container */}
-              <div className="omori-proj-img-wrap">
+              <div className="omori-proj-img-wrap" style={{ position: "relative" }}>
                 <img src={proj.image} alt={proj.title} />
                 {proj.inDevelopment && (
                   <>
@@ -570,7 +531,7 @@ const Projects = () => {
             <div className="modal-header-divider" />
 
             {/* Modal Image Preview */}
-            <div className="modal-img-container">
+            <div className="modal-img-container" style={{ position: "relative" }}>
               <img src={selectedProject.image} alt={selectedProject.title} />
               {selectedProject.inDevelopment && (
                 <>
