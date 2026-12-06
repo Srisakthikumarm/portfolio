@@ -7,67 +7,45 @@ import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 
 const heroProjects = [
   {
-    id: "attendance-central",
-    name: "Employee Attendance Central",
-    tag: "Enterprise HR System & UX",
-    metric: "Designed in 2 Days",
-    secondaryMetric: "Behance & Medium Featured",
-    badge: "ATTENDANCE CENTRAL",
-    image: "/assets/attendance_central.png",
-    behanceLink: "https://www.behance.net/gallery/255784261/EMPLOYEE-ATTENDANCE-CENTRAL",
-    mediumLink: "https://medium.com/@srisakthikumar03/designing-an-attendance-system-for-a-global-workforce-in-2-days-9546595f5088",
-    layers: ["One Dominant Action UI", "Exceptions-First Queue", "GPS Audit Trails", "Behance & Medium Study"],
+    id: "namma-vazhi",
+    name: "Namma Vazhi - Tamil Nadu Bus Discovery",
+    tag: "Transit Intelligence & Product Design",
+    metric: "38 Districts • 45,403 Stops",
+    secondaryMetric: "Behance & Live Website",
+    badge: "NAMMA VAZHI",
+    image: "/assets/namma_vazhi.jpg",
+    behanceLink: "https://www.behance.net/gallery/259540265/Namma-Vazhi",
+    liveLink: "https://namma-vazhi.vercel.app/",
+    layers: ["5 km Near Me Search", "2-Leg Transfer Routing", "1-Click Admin Portal", "Behance Case Study & Live App"],
     colors: [
-      { hex: "#0B0F19", label: "OBSIDIAN DARK", textLight: true },
-      { hex: "#00F5A0", label: "NEON MINT", textLight: false },
-      { hex: "#6366F1", label: "CYBER INDIGO", textLight: true },
-      { hex: "#F9FAFB", label: "PURE WHITE", textLight: false },
+      { hex: "#2563EB", label: "TRANSIT BLUE", textLight: true },
+      { hex: "#10B981", label: "LEAVE MINT", textLight: true },
+      { hex: "#F8FAFC", label: "SKY CANVAS", textLight: false },
+      { hex: "#0F172A", label: "DEEP INK", textLight: true },
     ],
-    contrast: "18.5:1 AAA Contrast Ratio (Dark Mode Pass)",
-    fontHeader: "Inter & JetBrains Mono",
-    fontBody: "Plus Jakarta Sans",
-  },
-  {
-    id: "sks-vet-care",
-    name: "SKS Vet Care - Booking Flow",
-    tag: "Healthcare Product Design",
-    metric: "0 Dead Ends Flow",
-    secondaryMetric: "Medium Featured Study",
-    badge: "SKS VET CARE",
-    image: "/assets/sks_vet_care.png",
-    behanceLink: "https://www.behance.net/gallery/255990729/SKS-Veterinary-Hospital-UIUX-Developer-Assessment",
-    mediumLink: "https://medium.com/@srisakthikumar03/designing-a-vet-booking-flow-for-pet-parents-who-dont-know-what-they-need-a58d135a81a3",
-    layers: ["Guided Triage Questions", "Smart-Match Services", "6-Step Confirmation", "Behance & Medium Study"],
-    colors: [
-      { hex: "#111827", label: "CHARCOAL DARK", textLight: true },
-      { hex: "#10B981", label: "CLINIC EMERALD", textLight: true },
-      { hex: "#F59E0B", label: "WARNING AMBER", textLight: false },
-      { hex: "#38BDF8", label: "TELEMETRY CYAN", textLight: false },
-    ],
-    contrast: "16.8:1 AAA Contrast Ratio (Healthcare Pass)",
-    fontHeader: "Space Mono & Inter",
-    fontBody: "System Sans",
-  },
-  {
-    id: "indeed-ux",
-    name: "Indeed - Notification Flow UX",
-    tag: "UX Research & Redesign",
-    metric: "Improved User Confidence",
-    secondaryMetric: "Case Study Analysis",
-    badge: "INDEED UX STUDY",
-    image: "/assets/indeed_cover.png",
-    behanceLink: "https://www.behance.net/gallery/256076821/UX-Case-Study-on-Indeeds-Application-Notification-Flow",
-    mediumLink: "https://medium.com/@srisakthikumar03/lost-in-my-jobs-how-indeeds-notification-system-quietly-fails-the-people-job-hunting-the-e493e99208fc",
-    layers: ["Application Tracking", "Notification System", "Pain Point Analysis", "Behance & Medium Study"],
-    colors: [
-      { hex: "#2563EB", label: "BRAND BLUE", textLight: true },
-      { hex: "#8B5CF6", label: "DISCOVERY PURPLE", textLight: true },
-      { hex: "#FFFFFF", label: "CLEAN CANVAS", textLight: false },
-      { hex: "#0F172A", label: "DEEP TITANIUM", textLight: true },
-    ],
-    contrast: "17.2:1 AAA Contrast Ratio (Usability Tested)",
+    contrast: "17.4:1 AAA Contrast Ratio (Mobile-First Pass)",
     fontHeader: "Plus Jakarta Sans",
-    fontBody: "Outfit & Inter",
+    fontBody: "Inter",
+  },
+  {
+    id: "client-flow",
+    name: "ClientFlow - Client Acquisition Portal",
+    tag: "UX/UI Case Study & Strategy",
+    metric: "Approvals: 5+ Steps -> 3",
+    secondaryMetric: "Behance Featured Study",
+    badge: "CLIENT FLOW",
+    image: "/assets/client_flow.png",
+    behanceLink: "https://www.behance.net/gallery/258610217/Client-Flow",
+    layers: ["20 Agency User Survey", "Enquiry Inbox Flow", "Mobile-First Sign-Off", "Behance Case Study"],
+    colors: [
+      { hex: "#06281A", label: "FOREST DARK", textLight: true },
+      { hex: "#84EE38", label: "ELECTRIC LIME", textLight: false },
+      { hex: "#F7FAF5", label: "SOFT CREAM", textLight: false },
+      { hex: "#14532D", label: "PINE GREEN", textLight: true },
+    ],
+    contrast: "16.9:1 AAA Contrast Ratio (Dashboard Pass)",
+    fontHeader: "Plus Jakarta Sans",
+    fontBody: "Inter",
   },
 ];
 
@@ -159,30 +137,39 @@ const HeroVisual = () => {
               <div className="stage-screen-box" style={{ position: "relative" }}>
                 <img src={currentProject.image} alt={currentProject.name} style={{ display: 'block', width: '100%' }} />
                 
-                {/* Left (Medium) / Right (Behance) Click Overlays */}
-                {(currentProject.mediumLink || currentProject.behanceLink) && (
+                {/* Click Overlays (Live / Medium on Left, Behance on Right or Full) */}
+                {(currentProject.liveLink || currentProject.mediumLink || currentProject.behanceLink) && (
                   <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", zIndex: 10 }}>
-                    {currentProject.mediumLink ? (
-                      <a 
-                        href={currentProject.mediumLink} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
+                    {currentProject.liveLink ? (
+                      <a
+                        href={currentProject.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ flex: 1, cursor: "pointer" }}
+                        title="Visit Live Website"
+                        onClick={(e) => e.stopPropagation()}
+                      ></a>
+                    ) : currentProject.mediumLink ? (
+                      <a
+                        href={currentProject.mediumLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         style={{ flex: 1, cursor: "pointer" }}
                         title="View Case Study on Medium"
                         onClick={(e) => e.stopPropagation()}
                       ></a>
-                    ) : <div style={{ flex: 1 }} />}
-                    
+                    ) : null}
+
                     {currentProject.behanceLink ? (
-                      <a 
-                        href={currentProject.behanceLink} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
+                      <a
+                        href={currentProject.behanceLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         style={{ flex: 1, cursor: "pointer" }}
-                        title="View Showcase on Behance"
+                        title="View Case Study on Behance"
                         onClick={(e) => e.stopPropagation()}
                       ></a>
-                    ) : <div style={{ flex: 1 }} />}
+                    ) : null}
                   </div>
                 )}
               </div>
